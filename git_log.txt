@@ -1,3 +1,9 @@
+commit dd31d6ef14acf4e20bbf76e7d9a71363c6b351ff
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 18:42:42 2026 +0500
+
+    Add constant values to specification sheet
+
 commit b16682486469481eeeefea38103109409933b693
 Author: Maira Batool <21mairabatool@gmail.com>
 Date:   Sun Dec 27 18:32:57 2026 +0500
