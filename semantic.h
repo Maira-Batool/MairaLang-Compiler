@@ -8,13 +8,13 @@ struct Symbol {
 };
 
 std::vector<std::map<string, Symbol>> scopes;   /* stack of scopes */
-int semantic_errors = 0;
+int semantic_errors = 0, symbolCount = 0;
 string returnType;                              /* "" = not inside a function */
 FILE *symFile;
 
 void semError(int line, const string &msg)
 {
-    printf("Line %d: SEMANTIC ERROR -> %s\n", line, msg.c_str());
+    report(line, "SEMANTIC", msg.c_str());
     semantic_errors++;
 }
 
@@ -42,7 +42,7 @@ void insert(Symbol s)                 /* check 2: current scope only */
 {
     s.level = scopes.size() - 1;
     if (scopes.back().count(s.name)) semError(s.line, "Redeclaration of \"" + s.name + "\"");
-    else scopes.back()[s.name] = s;
+    else { scopes.back()[s.name] = s; symbolCount++; }
 }
 
 Symbol *lookup(const string &name)    /* innermost scope first */

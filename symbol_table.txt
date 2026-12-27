@@ -1,21 +1,36 @@
-Phase 2 | Maira Batool | L1F23BSCS0868 | A=22 N=5 V=3 D=1 L=2 T=1 | Built Dec 27 2026 07:44:34
+Phase 2 | Maira Batool | L1F23BSCS0868 | A=22 N=5 V=3 D=1 L=2 T=1 | Built Dec 27 2026 07:47:14
+
+--- Scope level 1 ---
+_an          parameter  int     level=1 line=5
+
+--- Scope level 1 ---
+_ax          parameter  int     level=1 line=9
+_ay          parameter  int     level=1 line=9
 
 --- Scope level 2 ---
 
 --- Scope level 2 ---
 
---- Scope level 3 ---
+--- Scope level 2 ---
 
---- Scope level 3 ---
+--- Scope level 2 ---
 
 --- Scope level 2 ---
 
 --- Scope level 1 ---
-_ai          variable   int     level=1 line=3
-_alast       variable   int     level=1 line=5
-_asum        variable   int     level=1 line=4
+_acode       variable   int     level=1 line=18
+_agrade      variable   char    level=1 line=17
+_ai          variable   int     level=1 line=14
+_alimit      variable   int     level=1 line=21
+_amix        variable   int     level=1 line=16
+_aname       variable   string  level=1 line=19
+_aready      variable   bool    level=1 line=20
+_asum        variable   int     level=1 line=15
 
 --- Scope level 0 ---
 LIMIT@       constant   int     level=0 line=0
 PIE#         constant   int     level=0 line=0
-_amain       function   int     level=0 line=2 params=()
+_aadd        function   int     level=0 line=9 params=(int, int)
+_abase       variable   int     level=0 line=3
+_amain       function   int     level=0 line=13 params=()
+_asquare     function   int     level=0 line=5 params=(int)

@@ -7,9 +7,13 @@
 
 int lexical_errors = 0;
 
+void report(int line, const char *kind, const char *msg);
+
 void lexError(const char *msg)
 {
-    printf("Line %d: LEXICAL ERROR -> %s \"%s\"\n", yylineno, msg, yytext);
+    char text[300];
+    snprintf(text, sizeof text, "%s \"%s\"", msg, yytext);
+    report(yylineno, "LEXICAL", text);
     lexical_errors++;
 }
 

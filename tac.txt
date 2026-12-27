@@ -1,34 +1,56 @@
-Phase 2 | Maira Batool | L1F23BSCS0868 | A=22 N=5 V=3 D=1 L=2 T=1 | Built Dec 27 2026 07:44:34
+Phase 2 | Maira Batool | L1F23BSCS0868 | A=22 N=5 V=3 D=1 L=2 T=1 | Built Dec 27 2026 07:47:14
+    _abase = 22
+func _asquare
+    t1 = _an * _an
+    return t1
+endfunc
+func _aadd
+    t2 = _ax + _ay
+    return t2
+endfunc
 func _amain
     _ai = 0
     _asum = 0
-    _alast = 1
+    _amix = 37
+    _agrade = 'A'
+    _acode = _agrade
+    _aname = "Maira"
+    _aready = haan$
+    _alimit = 100
 L1:
-    t1 = _ai <> 5
-    ifFalse t1 goto L2
-    t2 = _asum + _ai
-    _asum = t2
-    t3 = _ai + 1
-    _ai = t3
+    t3 = _ai <> 5
+    ifFalse t3 goto L2
+    param _ai
+    t4 = call _asquare, 1
+    t5 = _asum + t4
+    _asum = t5
+    t6 = _ai + 1
+    _ai = t6
     goto L1
 L2:
 L3:
-    t4 = _ai <> 5
-    if t4 goto L4
-    t5 = _ai + 1
-    _ai = t5
+    t7 = _ai <> 5
+    if t7 goto L4
+    t8 = _ai + 1
+    _ai = t8
     goto L3
 L4:
-    t6 = _asum <> 0
-    ifFalse t6 goto L5
-    t7 = _ai <> 0
-    ifFalse t7 goto L6
-    print _asum
-    goto L7
-L6:
-    print _ai
-L7:
+    t9 = _asum <> _alimit
+    t10 = _aready && t9
+    ifFalse t10 goto L5
+    print _aname
+    goto L6
 L5:
-    _asum <~> _alast
+    print _alimit
+L6:
+    t11 = _amix <> _acode
+    ifFalse t11 goto L7
+    param _asum
+    param _abase
+    t12 = call _aadd, 2
+    _asum = t12
+L7:
+    _asum <~> _alimit
+    print _asum
     return _asum
 endfunc

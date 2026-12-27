@@ -10,6 +10,14 @@ using std::string;
 
 #include "ast.h"
 Node *root;
+FILE *errFile;
+
+/* every diagnostic goes to the console and errors.txt */
+void report(int line, const char *kind, const char *msg)
+{
+    printf("Line %d: %s ERROR -> %s\n", line, kind, msg);
+    fprintf(errFile, "Line %d: %s ERROR -> %s\n", line, kind, msg);
+}
 #include "semantic.h"
 #include "tac.h"
 
@@ -52,9 +60,12 @@ Node *binary(char op, Node *a, Node *b, int line)
 
 %union { char *text; Node *node; }
 
-%token <text> IDENT NUMBER STRING_LIT CHAR_LIT BOOL_LIT CONSTANT
-%token INT CHAR STRING_T BOOL IF ELSE WHILE UNTIL RETURN PRINT VAR FUNC RESERVED
-%token ASSIGN SWAP AND NE PLUS STAR
+%token <text> IDENT "identifier" NUMBER "number" STRING_LIT "string" CHAR_LIT "character"
+%token <text> BOOL_LIT "boolean" CONSTANT "constant"
+%token INT "int" CHAR "char" STRING_T "batool#" BOOL "maira$" IF "if" ELSE "warna"
+%token WHILE "while" UNTIL "dohrao" RETURN "return" PRINT "likho@" VAR "ucp868"
+%token FUNC "kaam#" RESERVED "reserved word"
+%token ASSIGN ":=" SWAP "<~>" AND "&&" NE "<>" PLUS "+" STAR "*"
 
 %type <node> program func_def params_opt params param block stmts stmt
 %type <node> var_decl assignment expr primary args_opt args
@@ -75,6 +86,8 @@ Node *binary(char op, Node *a, Node *b, int line)
 program     : %empty              { $$ = root = mk("Program", 1); }
             | program var_decl    { $1->kids.push_back($2); $$ = $1; }
             | program func_def    { $1->kids.push_back($2); $$ = $1; }
+            | program error ';'   { yyerrok; $$ = $1; }
+            | program error '}'   { yyerrok; $$ = $1; }
             | program RETURN expr ';'   /* accepted here so semantics can report it */
                 { $1->kids.push_back(mk("Return", @2.first_line, {$3})); $$ = $1; }
             ;
@@ -101,6 +114,7 @@ type        : INT       { $$ = (char*)"int"; }
             ;
 
 block       : '{' stmts '}'       { $$ = $2; $$->line = @1.first_line; }
+            | '{' stmts error '}' { yyerrok; $$ = $2; $$->line = @1.first_line; }
             ;
 
 stmts       : %empty              { $$ = mk("Block", 0); }
@@ -108,6 +122,7 @@ stmts       : %empty              { $$ = mk("Block", 0); }
             ;
 
 stmt        : var_decl
+            | error ';'           { yyerrok; $$ = mk("Error", @1.first_line); }
             | assignment ';'
             | expr ';'
             | RETURN expr ';'     { $$ = mk("Return", @1.first_line, {$2}); }
@@ -183,8 +198,40 @@ void printTree(FILE *f, Node *n, int depth)
 
 void yyerror(const char *msg)
 {
-    printf("Line %d: SYNTAX ERROR -> %s\n", yylineno, msg);
+    report(yylineno, "SYNTAX", msg);
     syntax_errors++;
+}
+
+/* totals for summary.txt */
+int functions = 0, declarations = 0, statements = 0;
+
+void count(Node *n)
+{
+    if (starts(n, "Function ")) functions++;
+    if (starts(n, "VarDecl "))  declarations++;
+    if (n->label == "Block")
+        for (Node *k : n->kids) if (k->label != "Block") statements++;
+    bool control = starts(n, "If") || n->label == "While" || n->label == "Until";
+    for (size_t i = 0; i < n->kids.size(); i++) {
+        if (control && i > 0 && n->kids[i]->label != "Block") statements++;
+        count(n->kids[i]);
+    }
+}
+
+void writeSummary(Node *program, const char *banner)
+{
+    if (program) count(program);
+    FILE *f = fopen("summary.txt", "w");
+    fprintf(f, "%s\n", banner);
+    fprintf(f, "Functions                : %d\n", functions);
+    fprintf(f, "Declarations             : %d\n", declarations);
+    fprintf(f, "Statements               : %d\n", statements);
+    fprintf(f, "Symbol-table entries     : %d\n", symbolCount);
+    fprintf(f, "Intermediate instructions: %zu\n", code.size());
+    fprintf(f, "Lexical errors           : %d\n", lexical_errors);
+    fprintf(f, "Syntax errors            : %d\n", syntax_errors);
+    fprintf(f, "Semantic errors          : %d\n", semantic_errors);
+    fclose(f);
 }
 
 int main(int argc, char *argv[])
@@ -199,6 +246,10 @@ int main(int argc, char *argv[])
 
     remove("tac.txt");            /* no stale code after an error */
     remove("quads.txt");
+    remove("parse_tree.txt");
+    remove("symbol_table.txt");
+    errFile = fopen("errors.txt", "w");
+    fprintf(errFile, "%s\n", banner);
     int failed = yyparse();
 
     if (!failed && syntax_errors == 0) {
@@ -215,5 +266,8 @@ int main(int argc, char *argv[])
         generate(root, banner);
         printf("Compiled successfully.\n");
     }
+
+    fclose(errFile);
+    writeSummary(root, banner);
     return 0;
 }

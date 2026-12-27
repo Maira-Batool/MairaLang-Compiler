@@ -1,0 +1,45 @@
+@@ Maira Batool | L1F23BSCS0868
+@@ A = 22, N = 5, V = 3
+ucp868 _abase : int := 22 ;              @@ value A
+
+kaam# _asquare ( _an : int ) : int {
+    return _an * _an ;
+}
+
+kaam# _aadd ( _ax : int , _ay : int ) : int {
+    return _ax + _ay ;
+}
+
+kaam# _amain ( ) : int {
+    ucp868 _ai : int := 0 ;
+    ucp868 _asum : int := 0 ;
+    ucp868 _amix : int := 22 + 5 * 3 ;   @@ folds A, N, V to 37
+    ucp868 _agrade : char := 'A' ;
+    ucp868 _acode : int := _agrade ;     @@ char widens to int
+    ucp868 _aname : batool# := "Maira" ;
+    ucp868 _aready : maira$ := haan$ ;
+    ucp868 _alimit : int := LIMIT@ ;
+
+    while ( _ai <> 5 ) {                 @@ runs N = 5 times
+        _asum := _asum + _asquare ( _ai ) ;
+        _ai := _ai + 1 ;
+    }
+
+    dohrao ( _ai <> 5 ) {
+        _ai := _ai + 1 ;
+    }
+
+    if ( _aready && _asum <> _alimit ) {
+        likho@ _aname ;
+    } warna {
+        likho@ _alimit ;
+    }
+
+    if ( _amix <> _acode ) {
+        _asum := _aadd ( _asum , _abase ) ;
+    }
+
+    _asum <~> _alimit ;
+    likho@ _asum ;
+    return _asum ;
+}

@@ -1,0 +1,11 @@
+@@ syntax errors: the parser must recover after each one
+kaam# _amain ( ) : int {
+    ucp868 _a1 : int := 0 ;
+    _a1 := 5                      @@ missing ;
+    _a1 := 6 ;
+    _a1 := ( _a1 + 2 ;            @@ unbalanced parenthesis
+    ucp868 _a2 int ;              @@ missing : in declaration
+    dohrao _a1 <> 5 ) likho@ _a1 ;   @@ malformed loop header
+    likho@ ;                      @@ missing expression
+    return _a1 ;
+}

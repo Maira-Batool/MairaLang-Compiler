@@ -1,7 +1,6 @@
 lex.yy.c
 lex.yy.cc
 parser.tab.*
-parser.output
 compiler
 scanner
 scanner.exe
