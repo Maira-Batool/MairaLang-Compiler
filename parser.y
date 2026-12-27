@@ -24,6 +24,10 @@ int syntax_errors = 0;
 %left PLUS
 %left STAR
 
+/* dangling else: warna binds to the nearest if */
+%nonassoc LOWER_THAN_ELSE
+%nonassoc ELSE
+
 %%
 
 program     : /* empty */
@@ -60,6 +64,12 @@ stmt        : var_decl
             | expr ';'
             | RETURN expr ';'
             | block
+            | IF '(' expr ')' stmt %prec LOWER_THAN_ELSE
+            | IF '(' expr ')' stmt ELSE stmt
+            | WHILE '(' expr ')' stmt
+            | UNTIL '(' expr ')' stmt
+            | PRINT expr ';'
+            | IDENT SWAP IDENT ';'
             ;
 
 var_decl    : VAR IDENT ':' type ';'

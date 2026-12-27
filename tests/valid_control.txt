@@ -1,0 +1,20 @@
+@@ control statements
+kaam# _amain ( ) : int {
+    ucp868 _ai : int := 0 ;
+    ucp868 _asum : int := 0 ;
+    ucp868 _alast : int := 1 ;
+    while ( _ai <> 5 ) {
+        _asum := _asum + _ai ;
+        _ai := _ai + 1 ;
+    }
+    dohrao ( _ai <> 5 ) {
+        _ai := _ai + 1 ;
+    }
+    if ( _asum <> 0 )
+        if ( _ai <> 0 )
+            likho@ _asum ;
+        warna
+            likho@ _ai ;
+    _asum <~> _alast ;
+    return _asum ;
+}
