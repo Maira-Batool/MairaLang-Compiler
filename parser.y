@@ -11,6 +11,7 @@ using std::string;
 #include "ast.h"
 Node *root;
 #include "semantic.h"
+#include "tac.h"
 
 int yylex();
 void yyerror(const char *msg);
@@ -196,6 +197,8 @@ int main(int argc, char *argv[])
         return 1;
     }
 
+    remove("tac.txt");            /* no stale code after an error */
+    remove("quads.txt");
     int failed = yyparse();
 
     if (!failed && syntax_errors == 0) {
@@ -208,7 +211,9 @@ int main(int argc, char *argv[])
 
     printf("Lexical errors: %d | Syntax errors: %d | Semantic errors: %d\n",
            lexical_errors, syntax_errors, semantic_errors);
-    if (!failed && lexical_errors + syntax_errors + semantic_errors == 0)
+    if (!failed && lexical_errors + syntax_errors + semantic_errors == 0) {
+        generate(root, banner);
         printf("Compiled successfully.\n");
+    }
     return 0;
 }
