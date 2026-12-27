@@ -1,0 +1,56 @@
+// ===== MairaLang mini program (Maira Batool) =====
+@@ personalised comment marker (V=3, odd)
+maira$ ucp868 fyp23@ ;
+
+kaam# _asquare ( int _an ) {
+    int _ar := _an + _an ;
+    return _ar ;
+}
+
+kaam# _amain ( ) {
+    int _acount := 0 ;
+    int _aflags := 0b1011 ;
+    int _alimit := 250 ;
+    char _agrade := 'A' ;
+    char _anl := '\n' ;
+    batool# _amsg := "Hello\tMaira\n" ;
+    batool# _aquote := "say \"hi\" \\ done" ;
+    int _aready := haan$ ;
+    int _aoff := nahi$ ;
+    int _aarea := PIE# ;
+    int _amax := LIMIT@ ;
+
+    likho@ ( _amsg ) ;
+
+    if ( _acount <> _alimit ) {
+        _acount := _acount + 1 ;
+    } warna {
+        break ;
+    }
+
+    if ( _aready <> _aoff && _acount <> 0 ) {
+        _aflags := _aflags + 0b11 ;
+    }
+
+    if ( _aarea <> _amax ) {
+        _asquare ( _acount ) ;
+    }
+
+    while ( _acount <> 10 ) {
+        _acount := _acount + 1 ;
+    }
+
+    for ( _acount := 0 ; _acount <> 5 ; _acount := _acount + 1 ) {
+        _aflags := _aflags + _acount ;
+    }
+
+    dohrao {
+        _acount := _acount + 1 ;
+    } while ( _acount <> 20 ) ;
+
+    _acount <~> _alimit ;     // swap using custom operator
+    int _abad := 0b1021 ;     @@ intentional error 1: malformed binary
+    int _a2 := _bwrong ;      // intentional error 2: invalid identifier
+    void _aend ;
+    return 0 ;
+}

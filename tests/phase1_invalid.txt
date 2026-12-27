@@ -1,0 +1,22 @@
+// invalid_test.txt - lexical error cases
+int _bcount := 5 ;
+int x1 := 9var ;
+int _ah := 0xG5 ;
+int _ab := 0b1021 ;
+int _ac := 0b ;
+int _af := 45..7 ;
+int _ag := 1.25 ;
+batool# _as := "unterminated string ;
+batool# _at := "bad \q escape" ;
+batool# _au := "" ;
+char _ac1 := 'ab' ;
+char _ac2 := '' ;
+char _ac3 := '\q' ;
+_ax <~ _ay ;
+_ax : 5 ;
+_ax & _ay ;
+_ax < _ay ;
+int _az := 5 ? 3 ;
+int _ah2 := # ;
+likho ( 1 ) ;
+int @ ;
