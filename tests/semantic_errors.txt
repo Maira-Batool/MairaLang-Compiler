@@ -1,0 +1,16 @@
+@@ one case for each of the 8 semantic checks
+kaam# _asquare ( _an : int ) : int {
+    return _an * _an ;
+}
+
+kaam# _amain ( ) : int {
+    ucp868 _asum : int := 0 ;
+    _asum := _alost ;                      @@ 1 undeclared
+    ucp868 _asum : int ;                   @@ 2 redeclaration
+    _asum := "text" ;                      @@ 3 type mismatch
+    _asum := haan$ + 1 ;                   @@ 4 invalid operands
+    if ( _asum ) likho@ _asum ;            @@ 5 condition not bool
+    _asum := _asquare ( 1 , 2 ) ;          @@ 6 wrong argument count
+    LIMIT@ := 5 ;                          @@ 8 assign to constant
+    return haan$ ;                         @@ 7 return mismatch
+}

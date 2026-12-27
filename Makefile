@@ -1,4 +1,4 @@
-compiler: scanner.l parser.y
+compiler: scanner.l parser.y ast.h semantic.h
 	bison -d -v -o parser.tab.cc parser.y
 	flex -o lex.yy.cc scanner.l
 	g++ parser.tab.cc lex.yy.cc -o compiler

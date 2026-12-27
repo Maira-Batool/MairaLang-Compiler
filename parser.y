@@ -8,15 +8,9 @@
 #include <vector>
 using std::string;
 
-/* one node of the syntax tree */
-struct Node {
-    string label, type;
-    int line;
-    bool isConst;          /* value known at parse time */
-    long value;
-    std::vector<Node*> kids;
-};
+#include "ast.h"
 Node *root;
+#include "semantic.h"
 
 int yylex();
 void yyerror(const char *msg);
@@ -80,6 +74,8 @@ Node *binary(char op, Node *a, Node *b, int line)
 program     : %empty              { $$ = root = mk("Program", 1); }
             | program var_decl    { $1->kids.push_back($2); $$ = $1; }
             | program func_def    { $1->kids.push_back($2); $$ = $1; }
+            | program RETURN expr ';'   /* accepted here so semantics can report it */
+                { $1->kids.push_back(mk("Return", @2.first_line, {$3})); $$ = $1; }
             ;
 
 func_def    : FUNC IDENT '(' params_opt ')' ':' type block
@@ -136,6 +132,8 @@ var_decl    : VAR IDENT ':' type ';'
 /* right associative:  _a := _b := 5 */
 assignment  : IDENT ASSIGN expr       { $$ = mk(string("Assign ") + $1, @1.first_line, {$3}); }
             | IDENT ASSIGN assignment { $$ = mk(string("Assign ") + $1, @1.first_line, {$3}); }
+            | CONSTANT ASSIGN expr    /* parsed so semantics can report it */
+                { $$ = mk(string("Assign ") + $1, @1.first_line, {$3}); }
             ;
 
 expr        : expr AND expr     { $$ = binary('&', $1, $3, @2.first_line); }
@@ -200,14 +198,17 @@ int main(int argc, char *argv[])
 
     int failed = yyparse();
 
-    printf("Lexical errors: %d | Syntax errors: %d\n", lexical_errors, syntax_errors);
-    if (!failed && lexical_errors == 0 && syntax_errors == 0)
-    {
+    if (!failed && syntax_errors == 0) {
+        analyze(root, banner);              /* writes symbol_table.txt */
         FILE *f = fopen("parse_tree.txt", "w");
         fprintf(f, "%s\n", banner);
         printTree(f, root, 0);
         fclose(f);
-        printf("Parsed successfully. Tree written to parse_tree.txt\n");
     }
+
+    printf("Lexical errors: %d | Syntax errors: %d | Semantic errors: %d\n",
+           lexical_errors, syntax_errors, semantic_errors);
+    if (!failed && lexical_errors + syntax_errors + semantic_errors == 0)
+        printf("Compiled successfully.\n");
     return 0;
 }
