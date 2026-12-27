@@ -1,0 +1,14 @@
+@@ small valid program for the starting grammar
+ucp868 _alimit : int := 22 ;
+
+kaam# _asquare ( _an : int ) : int {
+    return _an * _an ;
+}
+
+kaam# _amain ( ) : int {
+    ucp868 _asum : int := 0 ;
+    ucp868 _aflag : maira$ := haan$ ;
+    ucp868 _aname : batool# := "Maira" ;
+    _asum := _asum + _asquare ( _alimit ) * 3 ;
+    return _asum ;
+}

@@ -1,14 +1,14 @@
 # MairaLang Compiler
 
-Maira Batool | L1F23BSCS0868 | A=22 N=5 V=3
+Maira Batool | L1F23BSCS0868 | A=22 N=5 V=3 D=1 L=2 T=1
 
 ## Status
-Baseline: the Phase 1 lexical analyzer. Phase 2 (parser, semantic analysis, three-address code) is built on top of it.
+Scanner connected to a Bison parser. Grammar covers declarations, functions, assignment, calls, return and expressions.
+Still to add: if/warna, while, dohrao, likho@, swap, parse tree, error recovery, semantics, three-address code.
 
-## Build and run (Phase 1 scanner)
+## Build and run (Linux / WSL)
+Tested with Flex 2.6.4 and Bison 3.8.2.
 ```
-flex -o lex.yy.cc scanner.l
-g++ lex.yy.cc -o scanner
-mkdir -p out
-./scanner tests/phase1_valid.txt out
+make
+./compiler tests/valid_basic.txt
 ```
