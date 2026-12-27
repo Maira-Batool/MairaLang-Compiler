@@ -15,6 +15,8 @@ void lexError(const char *msg)
 
 /* pass the matched text to the parser and return the token code */
 #define SEND(t) { yylval.text = strdup(yytext); return t; }
+/* remember the line of every token */
+#define YY_USER_ACTION yylloc.first_line = yylloc.last_line = yylineno;
 %}
 
 %option noyywrap yylineno

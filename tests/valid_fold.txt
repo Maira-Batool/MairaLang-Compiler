@@ -1,0 +1,5 @@
+@@ Maira Batool | L1F23BSCS0868 : constant folding of A, N, V
+kaam# _amain ( ) : int {
+    ucp868 _ax : int := 22 + 5 * 3 ;
+    return _ax ;
+}
