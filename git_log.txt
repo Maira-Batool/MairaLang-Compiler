@@ -1,0 +1,53 @@
+commit b16682486469481eeeefea38103109409933b693
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 18:32:57 2026 +0500
+
+    Add Phase 2 documentation and README
+
+commit 0ad1edbadd23cc24e3903da43dec8ed1c473a247
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 07:47:05 2026 +0500
+
+    Add error recovery, reports and final test programs
+
+commit 7abac665062d8df9d526c2c2e85032490c595b84
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 07:44:27 2026 +0500
+
+    Add three-address code and quadruple generation
+
+commit a1279222091c237fe76d2db6d15676f950fc6c76
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 07:42:02 2026 +0500
+
+    Add scoped symbol table and semantic checks
+
+commit afde7657921f7aab270e81c905de90562da74e13
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 07:24:45 2026 +0500
+
+    Add parse tree and constant folding
+
+commit b345b7963c3160b9c37c35ab1796431e5a238817
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 07:18:25 2026 +0500
+
+    Add conditionals, loops, print and swap to grammar
+
+commit 5d4e2ece79b635470021eb1b5d1ee9adede23c06
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 07:11:05 2026 +0500
+
+    Connect scanner to Bison and add starting grammar
+
+commit 03082018e20d02676e4f6933ab5c4d7f8f421c98
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 06:39:22 2026 +0500
+
+    Add Phase 2 specification sheet
+
+commit e8d563685a8270119bde1c2fd3d81dcfab03f7c4
+Author: Maira Batool <21mairabatool@gmail.com>
+Date:   Sun Dec 27 05:53:11 2026 +0500
+
+    Add Phase 1 lexical analyzer as baseline
